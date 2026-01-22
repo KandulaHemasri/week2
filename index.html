@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cash-Flow: Salary & Expense Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Cash-Flow Dashboard</h1>
+            <p>Track your salary and expenses in real-time</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Salary Section -->
+             <section class="currency-section">
+                <h2>Currency Settings</h2>
+                <div class="currency-controls">
+                    <label for="currency-selector">Convert to:</label>
+                    <select id="currency-selector">
+                        <option value="INR">INR (&#8377;)</option>
+                        <option value="USD">USD (&#36;)</option>
+                        <option value="EUR">EUR (&#8364;)</option>
+                        <option value="GBP">GBP (&#163;)</option>
+                        <option value="JPY">JPY (&#165;)</option>
+                        <option value="AUD">AUD (A&#36;)</option>
+                        <option value="CAD">CAD (C&#36;)</option>
+                        <option value="CHF">CHF (CHF)</option>
+                    </select>
+                </div>
+            </section>
+
+
+            <section class="salary-section">
+                <h2>Salary Information</h2>
+                <div class="input-group">
+                    <label for="salary-input">Total Monthly Salary:</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol" id="currency-symbol">&#8377</span>
+                        <input 
+                            type="number" 
+                            id="salary-input" 
+                            placeholder="Enter your salary"
+                            min="0"
+                            step="0.01"
+                        >
+                    </div>
+                </div>
+            </section>
+
+            <!-- Expense Form Section -->
+            <section class="expense-form-section">
+                <h2>Add Expense</h2>
+                <form id="expense-form">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="expense-name">Expense Name:</label>
+                            <input 
+                                type="text" 
+                                id="expense-name" 
+                                placeholder="e.g., Groceries"
+                                maxlength="50"
+                            >
+                        </div>
+                        <div class="input-group">
+                            <label for="expense-amount">Amount:</label>
+                            <div class="input-wrapper">
+                                <span class="currency-symbol" id="expense-currency-symbol">&#8377</span>
+                                <input 
+                                    type="number" 
+                                    id="expense-amount" 
+                                    placeholder="0.00"
+                                    min="0"
+                                    step="0.01"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="expense-month">Month:</label>
+                            <input 
+                                type="month" 
+                                id="expense-month"
+                            >
+                        </div>
+                        <div class="input-group">
+                            <label for="expense-date">Date:</label>
+                            <input 
+                                type="date" 
+                                id="expense-date"
+                            >
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Expense</button>
+                </form>
+            </section>
+
+            <!-- Summary Section -->
+            <section class="summary-section">
+                <div class="summary-card">
+                    <h3>Total Salary</h3>
+                    <p class="summary-value">
+                        <span class="currency-symbol" id="summary-salary-symbol">&#8377</span>
+                        <span id="total-salary">0.00</span>
+                    </p>
+                </div>
+                <div class="summary-card">
+                    <h3>Total Expenses</h3>
+                    <p class="summary-value">
+                        <span class="currency-symbol" id="summary-expense-symbol">&#8377</span>
+                        <span id="total-expenses">0.00</span>
+                    </p>
+                </div>
+                <div class="summary-card balance-card">
+                    <h3>Remaining Balance</h3>
+                    <p class="summary-value balance-value" id="remaining-balance">
+                        <span class="currency-symbol" id="summary-balance-symbol">&#8377</span>
+                        <span id="balance-amount">0.00</span>
+                    </p>
+                </div>
+            </section>
+
+
+            <!-- Expenses List Section -->
+            <section class="expenses-list-section">
+                <h2>Expense Details</h2>
+                <div id="expenses-container">
+                    <p class="empty-state">No expenses yet. Add one to get started!</p>
+                </div>
+            </section>
+
+            <!-- Chart Section (Level 2) -->
+            <section class="chart-section">
+                <h2>Balance Overview</h2>
+                <canvas id="balance-chart"></canvas>
+            </section>
+
+            <!-- Action Buttons Section (Level 3) -->
+            <section class="actions-section">
+                <button id="download-report-btn" class="btn btn-secondary">&#128205; Download Report (PDF)</button>
+                <button id="clear-all-btn" class="btn btn-danger">&#128465; Clear All Data</button>
+            </section>
+        </div>
+
+        <!-- Budget Alert (Level 3) -->
+        <div id="budget-alert" class="budget-alert hidden">
+            <span class="alert-icon">&#9888;</span>
+            <span class="alert-text">Warning: Your remaining balance is below 10% of your salary!</span>
+            <button class="alert-close" onclick="closeBudgetAlert()">&#215;</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
