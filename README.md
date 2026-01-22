@@ -25,7 +25,7 @@ A simple and interactive **Cashflow Dashboard** built using **HTML, CSS, and Jav
 
 ## Demo
 
-You can see a live demo of the dashboard [here](week2-kohl.vercel.app).
+You can see a live demo of the dashboard [here](https://week2-kohl.vercel.app/).
 
 ---
 
