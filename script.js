@@ -53,18 +53,11 @@ const currencySymbolElements = document.querySelectorAll('.currency-symbol');
 
 document.addEventListener('DOMContentLoaded', () => {
     loadDataFromLocalStorage();
-    setTodayDate();
     attachEventListeners();
     fetchExchangeRates();
     updateDisplay();
     initializeChart();
 });
-
-function setTodayDate() {
-    const today = new Date().toISOString().split('T')[0];
-    expenseDateInput.value = today;
-}
-
 
 function attachEventListeners() {
     salaryInput.addEventListener('change', handleSalaryChange);
@@ -229,7 +222,7 @@ function loadDataFromLocalStorage() {
             salaryInput.value = appState.salary;
             currencySelector.value = appState.currentCurrency;
         } catch (e) {
-            console.error('Error loading data from localStorage:', e);
+            // Silently handle error
         }
     }
 }
@@ -308,7 +301,7 @@ async function fetchExchangeRates() {
             exchangeRates = data.rates;
         }
     } catch (error) {
-        console.warn('Could not fetch real-time exchange rates, using default rates:', error);
+        // Use default rates if API fails
     }
 }
 
